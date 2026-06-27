@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Digital Center — Agence Digitale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-deep: #2a2a3f;
+            --bg-card: #16162B;
+            --bg-card-alt: #1C1C36;
+            --bg-input: #0A0A18;
+            --accent: #9a1eb3;
+            --accent-light: #73ff91;
+            --accent-gold: #ff643d;
+            --text-main: #EEEEF5;
+            --text-muted: #7d7de9;
+            --border: #2A2A48;
+            --border-light: #35355A;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Montserrat',sans-serif;background:var(--bg-deep);color:var(--text-main);overflow-x:hidden}
+        h1,h2,h3,h4,h5,h6{font-family:'Oswald',sans-serif}
+        .accent-text{color:var(--accent)}
+        .accent-bg{background-color:var(--accent)}
+        .gradient-text{background:linear-gradient(to right,var(--accent),var(--accent-gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .gradient-bg{background:linear-gradient(135deg,var(--accent),var(--accent-gold))}
+        ::selection{background:var(--accent);color:#fff}
+        ::-webkit-scrollbar{width:8px}
+        ::-webkit-scrollbar-track{background:var(--bg-deep)}
+        ::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+        ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+        #preloader{position:fixed;inset:0;z-index:9999;background:var(--bg-deep);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;transition:opacity .6s,visibility .6s}
+        #preloader.hidden{opacity:0;visibility:hidden}
+        .preloader-bar{width:200px;height:3px;background:var(--border);border-radius:4px;overflow:hidden}
+        .preloader-bar-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-gold));border-radius:4px;animation:preload-fill 1.8s ease-out forwards}
+        @keyframes preload-fill{to{width:100%}}
+
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+        @keyframes float-slow{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-30px) rotate(5deg)}}
+        @keyframes pulse-glow{0%,100%{opacity:.12}50%{opacity:.28}}
+        @keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+        .float-anim{animation:float 6s ease-in-out infinite}
+        .float-slow{animation:float-slow 8s ease-in-out infinite}
+        .pulse-glow{animation:pulse-glow 3s ease-in-out infinite}
+        .spin-slow{animation:spin-slow 20s linear infinite}
+
+        .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+        .reveal.active{opacity:1;transform:translateY(0)}
+        .reveal-delay-1{transition-delay:.1s}
+        .reveal-delay-2{transition-delay:.2s}
+        .reveal-delay-3{transition-delay:.3s}
+        .reveal-delay-4{transition-delay:.4s}
+
+        .about-card{transition:all .3s ease}
+        .about-card:hover{border-color:var(--accent);box-shadow:0 0 40px rgba(255,107,74,.08)}
+        .service-card{transition:all .3s ease}
+        .service-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(255,107,74,.1)}
+        .service-card:hover .service-img{filter:grayscale(0) brightness(1.05);transform:scale(1.05)}
+        .service-img{filter:grayscale(40%) brightness(0.9);transition:all .7s ease-in-out}
+
+        .portfolio-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:280px;gap:16px}
+        .portfolio-item{position:relative;overflow:hidden;border-radius:20px;cursor:pointer}
+        .portfolio-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease,filter .5s ease;filter:grayscale(30%) brightness(0.85)}
+        .portfolio-item:hover img{transform:scale(1.08);filter:grayscale(0) brightness(1)}
+        .portfolio-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,31,.92) 0%,transparent 60%);display:flex;align-items:flex-end;padding:24px;opacity:0;transition:opacity .4s ease}
+        .portfolio-item:hover .portfolio-overlay{opacity:1}
+        .span-2{grid-column:span 2}
+        .row-2{grid-row:span 2}
+
+        .faq-item{border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:border-color .3s,box-shadow .3s;background:var(--bg-card)}
+        .faq-item.active{border-color:var(--accent);box-shadow:0 0 20px rgba(255,107,74,.06)}
+        .faq-header{padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+        .faq-header h4{font-family:'Oswald';font-size:16px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+        .faq-icon{width:32px;height:32px;min-width:32px;border-radius:50%;border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;transition:all .3s}
+        .faq-item.active .faq-icon{background:var(--accent);border-color:var(--accent);transform:rotate(45deg)}
+        .faq-icon svg{width:14px;height:14px;stroke:var(--text-main);transition:stroke .3s}
+        .faq-item.active .faq-icon svg{stroke:#fff}
+        .faq-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+        .faq-item.active .faq-body{max-height:300px}
+        .faq-body-inner{padding:0 24px 20px;color:var(--text-muted);font-weight:300;font-size:14px;line-height:1.8}
+
+        .testimonial-slide{display:none;animation:fadeTestimonial .5s ease}
+        .testimonial-slide.active{display:block}
+        @keyframes fadeTestimonial{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+        .marquee-track{display:flex;gap:60px;animation:marquee 25s linear infinite;width:max-content}
+        .marquee-track:hover{animation-play-state:paused}
+
+        .counter-card{position:relative;overflow:hidden}
+        .counter-card::before{content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(255,107,74,.08) 0%,transparent 70%);pointer-events:none}
+
+        #scroll-top{position:fixed;bottom:30px;right:30px;z-index:90;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(20px);transition:all .3s;border:none;box-shadow:0 0 25px rgba(255,107,74,.35)}
+        #scroll-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+        #scroll-top:hover{background:var(--accent-gold);color:var(--bg-deep);transform:translateY(-3px)}
+
+        @media(max-width:1024px){
+            .portfolio-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:240px}
+            .span-2{grid-column:span 1}.row-2{grid-row:span 1}
+        }
+        @media(max-width:768px){
+            .portfolio-grid{grid-template-columns:1fr;grid-auto-rows:220px}
+        }
+    </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+    <div style="font-family:'Oswald';font-size:26px;font-weight:500;letter-spacing:4px;text-transform:uppercase">MARKETING <span style="color:var(--accent)">DIGITAL</span> CENTER</div>
+    <div class="preloader-bar"><div class="preloader-bar-inner"></div></div>
+    <div style="font-family:'Oswald';font-size:13px;letter-spacing:6px;text-transform:uppercase;color:var(--text-muted)">Chargement...</div>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button id="scroll-top"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-all duration-300" id="navbar" style="background:rgba(13,13,31,.85)">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-full gradient-bg flex items-center justify-center">
+                <span class="text-white font-bold text-sm" style="font-family:'Oswald'">M</span>
+            </div>
+            <span class="text-white font-semibold tracking-wide text-sm hidden sm:inline" style="font-family:'Oswald'">MARKETING DIGITAL CENTER</span>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+            <a href="#about" class="text-sm font-medium tracking-wide hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">À PROPOS</a>
+            <a href="#services" class="text-sm font-medium tracking-wide hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">SERVICES</a>
+            <a href="#portfolio" class="text-sm font-medium tracking-wide hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">PORTFOLIO</a>
+            <a href="#skills" class="text-sm font-medium tracking-wide hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">COMPÉTENCES</a>
+            <a href="#faq" class="text-sm font-medium tracking-wide hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">FAQ</a>
+            <a href="#contact" class="gradient-bg text-white px-6 py-2.5 rounded-[30px] text-sm font-semibold tracking-tight hover:opacity-90 transition-opacity">PRÉ-AUDIT OFFERT</a>
+        </div>
+        <button id="mobile-menu-btn" class="lg:hidden text-white"><i data-lucide="menu" class="w-6 h-6"></i></button>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden px-6 py-6 space-y-4" style="background:rgba(13,13,31,.97);border-top:1px solid var(--border)">
+        <a href="#about" class="block text-sm font-medium tracking-wide hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">À PROPOS</a>
+        <a href="#services" class="block text-sm font-medium tracking-wide hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">SERVICES</a>
+        <a href="#portfolio" class="block text-sm font-medium tracking-wide hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">PORTFOLIO</a>
+        <a href="#skills" class="block text-sm font-medium tracking-wide hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">COMPÉTENCES</a>
+        <a href="#faq" class="block text-sm font-medium tracking-wide hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">FAQ</a>
+        <a href="#contact" class="block gradient-bg text-white px-6 py-3 rounded-[30px] text-sm font-semibold tracking-tight text-center">PRÉ-AUDIT OFFERT</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative pt-32 md:pt-48 pb-20 md:pb-32 overflow-hidden">
+    <div class="absolute top-32 right-10 w-72 h-72 rounded-full blur-[120px] pulse-glow" style="background:var(--accent)"></div>
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 rounded-full blur-[160px] opacity-[.04]" style="background:var(--accent-gold)"></div>
+    <div class="absolute top-40 left-10 float-slow opacity-[.08] hidden lg:block">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><rect x="10" y="10" width="40" height="40" stroke="var(--accent)" stroke-width="1" rx="4"/></svg>
+    </div>
+    <div class="absolute bottom-20 right-20 spin-slow opacity-[.08] hidden lg:block">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="35" stroke="var(--accent-gold)" stroke-width="1" stroke-dasharray="8 6"/></svg>
+    </div>
+    <div class="absolute top-1/2 right-1/4 float-anim opacity-[.06] hidden lg:block">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><polygon points="20,2 38,38 2,38" stroke="var(--accent)" stroke-width="1" fill="none"/></svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-[30px] border border-orange-500/30 bg-orange-500/10">
+                <div class="w-2 h-2 rounded-full" style="background:var(--accent)"></div>
+                <span class="text-sm font-semibold uppercase tracking-widest" style="color:var(--accent-light)">Expertise & Performance Numérique</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-[4.5rem] font-medium leading-none tracking-tight uppercase">
+                L'Agence Digitale qui <span class="gradient-text">Propulse la Croissance</span> de votre Structure.
+            </h1>
+            <p class="text-base md:text-lg font-light leading-relaxed max-w-xl" style="color:var(--text-muted)">
+                Nous concevons des plateformes web sur-mesure, des applications mobiles performantes (Laravel, Flutter) et des stratégies de visibilité qui transforment vos visiteurs en clients. Oubliez les fonctionnalités superflues, place à l'impact concret.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="https://wa.me/22940347044" class="gradient-bg text-white px-8 py-4 rounded-[30px] font-semibold text-base tracking-tight uppercase hover:opacity-90 transition-opacity text-center">Demander mon Pré-Audit Offert</a>
+                <a href="#services" class="border px-8 py-4 rounded-[30px] font-medium text-base tracking-tight uppercase hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors text-center" style="border-color:var(--border);color:var(--text-main)">Découvrir nos services</a>
+            </div>
+        </div>
+        <div class="relative flex justify-center lg:justify-end">
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=500&fit=crop" alt="Développement web sur ordinateur" class="rounded-[30px] object-cover w-full max-w-[500px] h-[500px] float-anim" style="box-shadow:0 20px 60px rgba(255,107,74,.12)">
+                <div class="absolute -bottom-4 -left-4 backdrop-blur-xl border rounded-[20px] px-6 py-4" style="background:rgba(22,22,43,.9);border-color:var(--border)">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center"><i data-lucide="trending-up" class="w-5 h-5 text-white"></i></div>
+                        <div>
+                            <p class="text-white font-semibold text-sm" style="font-family:'Oswald'">+200 Projets</p>
+                            <p class="text-xs" style="color:var(--text-muted)">Livrés avec succès</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -top-4 -right-4 backdrop-blur-xl border rounded-[20px] px-5 py-3" style="background:rgba(22,22,43,.9);border-color:var(--border)">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+                        <span class="text-white text-xs font-medium">Disponible maintenant</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="py-4 overflow-hidden" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="marquee-track">
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Laravel</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Flutter</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Node.js</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Vue.js</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Meta Ads</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Google Ads</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Figma</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>MySQL</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Laravel</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Flutter</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Node.js</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Vue.js</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Meta Ads</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Google Ads</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>Figma</span>
+        <span class="text-sm font-semibold uppercase tracking-[6px] whitespace-nowrap flex items-center gap-6" style="color:var(--border-light)"><span class="w-2 h-2 rounded-full" style="background:var(--accent);opacity:.5"></span>MySQL</span>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<section class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="reveal flex items-start gap-4 border rounded-[24px] p-6 hover:border-[var(--accent-light)] transition-colors" style="background:var(--bg-card);border-color:var(--border)">
+                <div class="w-12 h-12 min-w-[48px] rounded-[16px] flex items-center justify-center" style="background:var(--bg-input);border:1px solid var(--border)">
+                    <i data-lucide="zap" class="w-5 h-5 accent-text"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-medium tracking-tight uppercase mb-1" style="font-family:'Oswald'">Performance Optimisée</h3>
+                    <p class="text-sm font-light leading-relaxed" style="color:var(--text-muted)">Chaque projet est livré avec un code propre, rapide et optimisé pour le référencement.</p>
+                </div>
+            </div>
+            <div class="reveal reveal-delay-1 flex items-start gap-4 border rounded-[24px] p-6 hover:border-[var(--accent-light)] transition-colors" style="background:var(--bg-card);border-color:var(--border)">
+                <div class="w-12 h-12 min-w-[48px] rounded-[16px] flex items-center justify-center" style="background:var(--bg-input);border:1px solid var(--border)">
+                    <i data-lucide="shield-check" class="w-5 h-5 accent-text"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-medium tracking-tight uppercase mb-1" style="font-family:'Oswald'">Sécurité Renforcée</h3>
+                    <p class="text-sm font-light leading-relaxed" style="color:var(--text-muted)">Protocoles de sécurité avancés pour protéger vos données et celles de vos clients.</p>
+                </div>
+            </div>
+            <div class="reveal reveal-delay-2 flex items-start gap-4 border rounded-[24px] p-6 hover:border-[var(--accent-light)] transition-colors" style="background:var(--bg-card);border-color:var(--border)">
+                <div class="w-12 h-12 min-w-[48px] rounded-[16px] flex items-center justify-center" style="background:var(--bg-input);border:1px solid var(--border)">
+                    <i data-lucide="headphones" class="w-5 h-5 accent-text"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-medium tracking-tight uppercase mb-1" style="font-family:'Oswald'">Support Réactif</h3>
+                    <p class="text-sm font-light leading-relaxed" style="color:var(--text-muted)">Assistance technique et maintenance continue via WhatsApp pour une réactivité maximale.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal relative">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=300&fit=crop" alt="Équipe développement web" class="rounded-[24px] object-cover w-full h-[200px] md:h-[260px]">
+                        <div class="border rounded-[24px] p-6 text-center" style="background:var(--bg-card);border-color:var(--border)">
+                            <span class="text-3xl font-medium accent-text" style="font-family:'Oswald'" data-count="200">0</span><span class="text-2xl font-medium accent-text" style="font-family:'Oswald'">+</span>
+                            <p class="text-xs mt-1 uppercase tracking-wider" style="color:var(--text-muted)">Projets Livrés</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="border rounded-[24px] p-6 text-center" style="background:var(--bg-card);border-color:var(--border)">
+                            <span class="text-3xl font-medium accent-text" style="font-family:'Oswald'" data-count="98">0</span><span class="text-2xl font-medium accent-text" style="font-family:'Oswald'">%</span>
+                            <p class="text-xs mt-1 uppercase tracking-wider" style="color:var(--text-muted)">Satisfaction Client</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=300&fit=crop" alt="Code sur écran d'ordinateur" class="rounded-[24px] object-cover w-full h-[200px] md:h-[260px]">
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-8">
+                <div class="reveal">
+                    <span class="text-xs font-semibold uppercase tracking-widest accent-text">Pourquoi nous choisir</span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight uppercase mt-4">
+                        Quelques raisons pour lesquelles les <span class="gradient-text">leaders nous font confiance.</span>
+                    </h2>
+                </div>
+                <p class="reveal text-base md:text-lg font-light leading-relaxed" style="color:var(--text-muted)">
+                    Chez Marketing Digital Center, nous ne créons pas juste de jolis sites. Nous développons des écosystèmes technologiques robustes et des stratégies de communication rigoureuses, pensées pour pérenniser votre activité et vous donner une longueur d'avance sur votre secteur.
+                </p>
+                <div class="space-y-6">
+                    <div class="reveal about-card border rounded-[24px] p-6 flex items-start gap-4" style="background:var(--bg-card);border-color:var(--border)">
+                        <div class="w-12 h-12 min-w-[48px] rounded-[16px] flex items-center justify-center" style="background:var(--bg-input);border:1px solid var(--border)">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 accent-text"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium tracking-tight uppercase mb-2" style="font-family:'Oswald'">Vision Axée sur le R.O.I.</h3>
+                            <p class="font-light leading-relaxed text-sm" style="color:var(--text-muted)">Chaque ligne de code et chaque campagne publicitaire ont un seul but : générer de la valeur, des leads qualifiés et de la notoriété pour votre marque.</p>
+                        </div>
+                    </div>
+                    <div class="reveal reveal-delay-1 about-card border rounded-[24px] p-6 flex items-start gap-4" style="background:var(--bg-card);border-color:var(--border)">
+                        <div class="w-12 h-12 min-w-[48px] rounded-[16px] flex items-center justify-center" style="background:var(--bg-input);border:1px solid var(--border)">
+                            <i data-lucide="users" class="w-5 h-5 accent-text"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium tracking-tight uppercase mb-2" style="font-family:'Oswald'">Accompagnement de Bout en Bout</h3>
+                            <p class="font-light leading-relaxed text-sm" style="color:var(--text-muted)">De l'audit initial au déploiement technique, en passant par la maintenance et la gestion de vos réseaux, nous sommes le partenaire technologique unique de votre croissance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COUNTERS -->
+<section class="py-20 relative overflow-hidden" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to right,rgba(255,107,74,.04) 0%,transparent 50%,rgba(255,217,61,.04) 100%)"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="reveal counter-card text-center p-6">
+                <span class="text-4xl md:text-5xl font-medium accent-text" style="font-family:'Oswald'" data-count="200">0</span><span class="text-3xl md:text-4xl font-medium accent-text" style="font-family:'Oswald'">+</span>
+                <p class="text-sm mt-2 uppercase tracking-wider" style="color:var(--text-muted)">Projets Réalisés</p>
+            </div>
+            <div class="reveal reveal-delay-1 counter-card text-center p-6">
+                <span class="text-4xl md:text-5xl font-medium accent-text" style="font-family:'Oswald'" data-count="150">0</span><span class="text-3xl md:text-4xl font-medium accent-text" style="font-family:'Oswald'">+</span>
+                <p class="text-sm mt-2 uppercase tracking-wider" style="color:var(--text-muted)">Clients Satisfaits</p>
+            </div>
+            <div class="reveal reveal-delay-2 counter-card text-center p-6">
+                <span class="text-4xl md:text-5xl font-medium accent-text" style="font-family:'Oswald'" data-count="5">0</span><span class="text-3xl md:text-4xl font-medium accent-text" style="font-family:'Oswald'">+</span>
+                <p class="text-sm mt-2 uppercase tracking-wider" style="color:var(--text-muted)">Années d'Expérience</p>
+            </div>
+            <div class="reveal reveal-delay-3 counter-card text-center p-6">
+                <span class="text-4xl md:text-5xl font-medium accent-text" style="font-family:'Oswald'" data-count="98">0</span><span class="text-3xl md:text-4xl font-medium accent-text" style="font-family:'Oswald'">%</span>
+                <p class="text-sm mt-2 uppercase tracking-wider" style="color:var(--text-muted)">Taux de Satisfaction</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+            <span class="text-xs font-semibold uppercase tracking-widest accent-text">Nos Services</span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight uppercase mt-4">
+                Développez votre présence numérique <span class="gradient-text">avec des experts.</span>
+            </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="reveal service-card border rounded-[30px] overflow-hidden group" style="background:var(--bg-card);border-color:var(--border)">
+                <div class="overflow-hidden h-[240px]">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop" alt="Développement Web & Mobile - Code sur écran" class="service-img w-full h-full object-cover">
+                </div>
+                <div class="p-8">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="code-2" class="w-5 h-5 accent-text"></i>
+                        <h3 class="text-xl font-medium tracking-tight uppercase" style="font-family:'Oswald'">Développement Web & Mobile</h3>
+                    </div>
+                    <p class="font-light leading-relaxed text-sm" style="color:var(--text-muted)">Conception d'applications métiers, sites vitrines et plateformes sur-mesure avec les technologies les plus fiables du marché (Laravel, Flutter, Node.js, Vue.js). Vos outils seront rapides, sécurisés et évolutifs.</p>
+                </div>
+            </div>
+            <div class="reveal reveal-delay-1 service-card border rounded-[30px] overflow-hidden group" style="background:var(--bg-card);border-color:var(--border)">
+                <div class="overflow-hidden h-[240px]">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="Stratégie Marketing Digital - Tableau de bord analytics" class="service-img w-full h-full object-cover">
+                </div>
+                <div class="p-8">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="megaphone" class="w-5 h-5 accent-text"></i>
+                        <h3 class="text-xl font-medium tracking-tight uppercase" style="font-family:'Oswald'">Stratégie Marketing & Visibilité</h3>
+                    </div>
+                    <p class="font-light leading-relaxed text-sm" style="color:var(--text-muted)">Déploiement de campagnes publicitaires ciblées (Meta Ads, Google Ads) et gestion de vos réseaux sociaux (Facebook, Instagram, LinkedIn, TikTok) pour attirer vos clients idéaux.</p>
+                </div>
+            </div>
+            <div class="reveal reveal-delay-2 service-card border rounded-[30px] overflow-hidden group" style="background:var(--bg-card);border-color:var(--border)">
+                <div class="overflow-hidden h-[240px]">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop" alt="Design UI/UX - Interface sur ordinateur" class="service-img w-full h-full object-cover">
+                </div>
+                <div class="p-8">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="palette" class="w-5 h-5 accent-text"></i>
+                        <h3 class="text-xl font-medium tracking-tight uppercase" style="font-family:'Oswald'">Identité de Marque & Design UI/UX</h3>
+                    </div>
+                    <p class="font-light leading-relaxed text-sm" style="color:var(--text-muted)">Création de chartes graphiques percutantes, logos professionnels et interfaces d'applications modernes (Figma) centrées sur l'expérience utilisateur.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+            <span class="text-xs font-semibold uppercase tracking-widest accent-text">Portfolio</span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight uppercase mt-4">
+                Quelques-unes de nos <span class="gradient-text">réalisations.</span>
+            </h2>
+        </div>
+        <div class="portfolio-grid reveal">
+            <div class="portfolio-item span-2">
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=400&fit=crop" alt="Plateforme E-commerce - Écran de code" class="w-full h-full object-cover">
+                <div class="portfolio-overlay"><div><span class="text-xs uppercase tracking-widest" style="color:var(--accent)">Application Web</span><h3 class="text-lg font-medium uppercase mt-1" style="font-family:'Oswald'">Plateforme E-commerce Laravel</h3></div></div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400&h=400&fit=crop" alt="Application Mobile Flutter" class="w-full h-full object-cover">
+                <div class="portfolio-overlay"><div><span class="text-xs uppercase tracking-widest" style="color:var(--accent)">Mobile</span><h3 class="text-lg font-medium uppercase mt-1" style="font-family:'Oswald'">App Flutter Santé</h3></div></div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=400&h=400&fit=crop" alt="Dashboard Marketing Analytics" class="w-full h-full object-cover">
+                <div class="portfolio-overlay"><div><span class="text-xs uppercase tracking-widest" style="color:var(--accent)">Marketing</span><h3 class="text-lg font-medium uppercase mt-1" style="font-family:'Oswald'">Dashboard Analytics</h3></div></div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=400&h=400&fit=crop" alt="Projet développement backend" class="w-full h-full object-cover">
+                <div class="portfolio-overlay"><div><span class="text-xs uppercase tracking-widest" style="color:var(--accent)">Backend</span><h3 class="text-lg font-medium uppercase mt-1" style="font-family:'Oswald'">API REST Node.js</h3></div></div>
+            </div>
+            <div class="portfolio-item row-2">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=800&fit=crop" alt="Application mobile smartphone" class="w-full h-full object-cover">
+                <div class="portfolio-overlay"><div><span class="text-xs uppercase tracking-widest" style="color:var(--accent)">UI/UX</span><h3 class="text-lg font-medium uppercase mt-1" style="font-family:'Oswald'">Design App Fintech</h3></div></div>
+            </div>
+            <div class="portfolio-item span-2">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop" alt="Campagne Marketing Digital" class="w-full h-full object-cover">
+                <div class="portfolio-overlay"><div><span class="text-xs uppercase tracking-widest" style="color:var(--accent)">Marketing</span><h3 class="text-lg font-medium uppercase mt-1" style="font-family:'Oswald'">SaaS B2B Node.js</h3></div></div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=400&h=400&fit=crop" alt="Écran de développement web" class="w-full h-full object-cover">
+                <div class="portfolio-overlay"><div><span class="text-xs uppercase tracking-widest" style="color:var(--accent)">Branding</span><h3 class="text-lg font-medium uppercase mt-1" style="font-family:'Oswald'">Charte Graphique Startup</h3></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="skills" class="py-24 relative">
+    <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to bottom,transparent,rgba(255,107,74,.02),transparent)"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16 reveal">
+            <span class="text-xs font-semibold uppercase tracking-widest accent-text">Nos Compétences</span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight uppercase mt-4">
+                Une maîtrise technique totale pour des <span class="gradient-text">projets sans compromis.</span>
+            </h2>
+        </div>
+        <div class="max-w-3xl mx-auto space-y-10">
+            <div class="reveal">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-sm font-medium tracking-wide" style="font-family:'Oswald'">Architecture & Développement Backend (Laravel, Node.js, MySQL)</span>
+                    <span class="font-semibold text-sm accent-text" style="font-family:'Oswald'">95%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full overflow-hidden" style="background:var(--border)">
+                    <div class="skill-bar h-full rounded-full gradient-bg" style="width:0%" data-width="95%"></div>
+                </div>
+            </div>
+            <div class="reveal reveal-delay-1">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-sm font-medium tracking-wide" style="font-family:'Oswald'">Applications Mobiles Multiplateformes (Flutter)</span>
+                    <span class="font-semibold text-sm accent-text" style="font-family:'Oswald'">90%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full overflow-hidden" style="background:var(--border)">
+                    <div class="skill-bar h-full rounded-full gradient-bg" style="width:0%" data-width="90%"></div>
+                </div>
+            </div>
+            <div class="reveal reveal-delay-2">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-sm font-medium tracking-wide" style="font-family:'Oswald'">Stratégie Marketing & Acquisition de Leads</span>
+                    <span class="font-semibold text-sm accent-text" style="font-family:'Oswald'">85%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full overflow-hidden" style="background:var(--border)">
+                    <div class="skill-bar h-full rounded-full gradient-bg" style="width:0%" data-width="85%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div class="reveal lg:sticky lg:top-32">
+                <span class="text-xs font-semibold uppercase tracking-widest accent-text">FAQ</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight uppercase mt-4 mb-6">
+                    Vos questions <span class="gradient-text">fréquentes.</span>
+                </h2>
+                <p class="font-light leading-relaxed mb-8" style="color:var(--text-muted)">Vous avez des interrogations ? Voici les réponses aux questions les plus courantes de nos clients.</p>
+                <div class="relative rounded-[24px] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?w=600&h=400&fit=crop" alt="Développeur au travail sur ordinateur" class="rounded-[24px] object-cover w-full h-[300px]">
+                    <div class="absolute bottom-6 left-6 backdrop-blur-xl border rounded-[16px] px-5 py-3" style="background:rgba(13,13,31,.8);border-color:var(--border)">
+                        <span class="text-2xl font-medium accent-text" style="font-family:'Oswald'">5+</span>
+                        <span class="text-xs ml-2" style="color:var(--text-muted)">Années d'expérience</span>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <div class="reveal faq-item">
+                    <div class="faq-header">
+                        <h4>Combien de temps prend un projet typique ?</h4>
+                        <div class="faq-icon"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg></div>
+                    </div>
+                    <div class="faq-body"><div class="faq-body-inner">La durée dépend de la complexité. Un site vitrine prend généralement 2 à 3 semaines. Une application mobile sur-mesure nécessite 4 à 8 semaines. Nous établissons un planning précis dès l'audit initial.</div></div>
+                </div>
+                <div class="reveal reveal-delay-1 faq-item">
+                    <div class="faq-header">
+                        <h4>Proposez-vous de la maintenance après livraison ?</h4>
+                        <div class="faq-icon"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg></div>
+                    </div>
+                    <div class="faq-body"><div class="faq-body-inner">Absolument. Nous proposons des forfaits de maintenance mensuelle incluant les mises à jour de sécurité, les corrections de bugs, le suivi des performances et l'ajustement stratégique de vos campagnes marketing.</div></div>
+                </div>
+                <div class="reveal reveal-delay-2 faq-item">
+                    <div class="faq-header">
+                        <h4>Pourquoi choisir Laravel et Flutter ?</h4>
+                        <div class="faq-icon"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg></div>
+                    </div>
+                    <div class="faq-body"><div class="faq-body-inner">Laravel offre une architecture backend robuste, sécurisée et évolutive idéale pour les plateformes complexes. Flutter permet de créer des applications iOS et Android à partir d'un seul codebase, réduisant les coûts et le temps de développement.</div></div>
+                </div>
+                <div class="reveal reveal-delay-3 faq-item">
+                    <div class="faq-header">
+                        <h4>Comment se déroule le Pré-Audit Offert ?</h4>
+                        <div class="faq-icon"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg></div>
+                    </div>
+                    <div class="faq-body"><div class="faq-body-inner">Vous remplissez le formulaire ci-dessous avec les détails de votre projet. Notre équipe analyse votre situation actuelle, identifie les opportunités d'amélioration et vous envoie un rapport stratégique personnalisé via WhatsApp sous 24 à 48h.</div></div>
+                </div>
+                <div class="reveal reveal-delay-4 faq-item">
+                    <div class="faq-header">
+                        <h4>Travaillez-vous avec les ONG et les structures à but non lucratif ?</h4>
+                        <div class="faq-icon"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg></div>
+                    </div>
+                    <div class="faq-body"><div class="faq-body-inner">Oui, c'est même l'une de nos spécialités. Nous comprenons les enjeux spécifiques des ONG : visibilité auprès des donateurs, gestion des bénéficiaires, rapports d'activité digitaux. Nous adaptons nos solutions à vos contraintes budgétaires.</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-24 relative overflow-hidden" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="absolute top-0 right-0 w-96 h-96 rounded-full blur-[200px] opacity-[.05] pointer-events-none" style="background:var(--accent)"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16 reveal">
+            <span class="text-xs font-semibold uppercase tracking-widest accent-text">Témoignages</span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight uppercase mt-4">
+                Ce que disent <span class="gradient-text">nos clients.</span>
+            </h2>
+        </div>
+        <div class="max-w-3xl mx-auto reveal">
+            <div id="testimonial-slider" class="relative min-h-[280px]">
+                <div class="testimonial-slide active text-center">
+                    <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-6" style="background:rgba(255,107,74,.12)">
+                        <i data-lucide="quote" class="w-6 h-6 accent-text"></i>
+                    </div>
+                    <p class="text-lg md:text-xl font-light leading-relaxed italic mb-8" style="color:var(--text-muted)">"Marketing Digital Center a transformé notre présence en ligne. En 3 mois, nos leads qualifiés ont augmenté de 180%. Leur approche orientée ROI est exactement ce dont nous avions besoin."</p>
+                    <div class="flex items-center justify-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Amadou Diallo" class="w-12 h-12 rounded-full object-cover" style="border:2px solid rgba(255,107,74,.3)">
+                        <div class="text-left">
+                            <p class="text-white font-medium text-sm" style="font-family:'Oswald'">Amadou Diallo</p>
+                            <p class="text-xs" style="color:var(--text-muted)">Directeur, StartupTech SARL</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide text-center">
+                    <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-6" style="background:rgba(255,107,74,.12)">
+                        <i data-lucide="quote" class="w-6 h-6 accent-text"></i>
+                    </div>
+                    <p class="text-lg md:text-xl font-light leading-relaxed italic mb-8" style="color:var(--text-muted)">"L'application Flutter qu'ils ont développée pour notre ONG a révolutionné notre gestion de terrain. Interface intuitive, performance impeccable, et un suivi après livraison exemplaire."</p>
+                    <div class="flex items-center justify-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="Fatou Ndiaye" class="w-12 h-12 rounded-full object-cover" style="border:2px solid rgba(255,107,74,.3)">
+                        <div class="text-left">
+                            <p class="text-white font-medium text-sm" style="font-family:'Oswald'">Fatou Ndiaye</p>
+                            <p class="text-xs" style="color:var(--text-muted)">Coordinatrice, Action Santé Afrique</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide text-center">
+                    <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-6" style="background:rgba(255,107,74,.12)">
+                        <i data-lucide="quote" class="w-6 h-6 accent-text"></i>
+                    </div>
+                    <p class="text-lg md:text-xl font-light leading-relaxed italic mb-8" style="color:var(--text-muted)">"Nos campagnes Meta Ads gérées par MDC génèrent un coût par lead 3 fois inférieur à notre ancien prestataire. Des professionnels qui comprennent vraiment le marketing digital."</p>
+                    <div class="flex items-center justify-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="Ibrahim Keïta" class="w-12 h-12 rounded-full object-cover" style="border:2px solid rgba(255,107,74,.3)">
+                        <div class="text-left">
+                            <p class="text-white font-medium text-sm" style="font-family:'Oswald'">Ibrahim Keïta</p>
+                            <p class="text-xs" style="color:var(--text-muted)">Fondateur, AfricaCommerce</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center gap-3 mt-10" id="testimonial-dots">
+                <button class="w-3 h-3 rounded-full gradient-bg transition-all duration-300" data-index="0"></button>
+                <button class="w-3 h-3 rounded-full transition-all duration-300" style="background:var(--border)" data-index="1"></button>
+                <button class="w-3 h-3 rounded-full transition-all duration-300" style="background:var(--border)" data-index="2"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 relative">
+    <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full blur-[150px] opacity-[.05] pointer-events-none" style="background:var(--accent)"></div>
+    <div class="max-w-3xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-12 reveal">
+            <span class="text-xs font-semibold uppercase tracking-widest accent-text">Pré-Audit Digital Offert</span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight uppercase mt-4">
+                Prêt à lever vos <span class="gradient-text">blocages technologiques ?</span>
+            </h2>
+            <p class="text-base md:text-lg font-light leading-relaxed max-w-xl mx-auto mt-6" style="color:var(--text-muted)">
+                Demandez votre Pré-Audit Digital Offert. Prenez 30 secondes pour nous soumettre les détails de votre projet et recevez notre analyse stratégique.
+            </p>
+        </div>
+       <form id="audit-form" method="POST" data-netlify="true" name="formulaire-audit" class="reveal backdrop-blur-xl border rounded-[40px] p-8 md:p-12 space-y-6" style="background:var(--bg-card);border-color:var(--border)">
+    <div>
+        <input type="text" id="name" name="name" placeholder="Nom complet" required class="w-full border rounded-[24px] px-6 py-4 text-white font-light focus:outline-none transition-colors" style="background:var(--bg-input);border-color:var(--border)" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+    </div>
+    <div>
+        <input type="text" id="company" name="company" placeholder="Nom de votre Structure / ONG" required class="w-full border rounded-[24px] px-6 py-4 text-white font-light focus:outline-none transition-colors" style="background:var(--bg-input);border-color:var(--border)" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+    </div>
+    <div>
+        <input type="tel" id="whatsapp" name="whatsapp" placeholder="Votre numéro WhatsApp (Pour l'envoi rapide du rapport)" required class="w-full border rounded-[24px] px-6 py-4 text-white font-light focus:outline-none transition-colors" style="background:var(--bg-input);border-color:var(--border)" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+    </div>
+    <div>
+        <textarea id="comments" name="comments" rows="4" placeholder="Décrivez succinctement votre besoin ou vos blocages technologiques actuels..." required class="w-full border rounded-[24px] px-6 py-4 text-white font-light focus:outline-none transition-colors resize-none" style="background:var(--bg-input);border-color:var(--border)" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+    </div>
+    <button type="submit" class="w-full gradient-bg text-white py-4 rounded-[30px] font-semibold text-lg tracking-tight uppercase hover:opacity-90 transition-opacity">Soumettre ma demande d'audit</button>
+   </form>
+        <div id="success-message" class="hidden mt-8 border rounded-[24px] p-8 text-center" style="background:var(--bg-card);border-color:rgba(255,107,74,.3)">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style="background:rgba(255,107,74,.15)">
+                <i data-lucide="check" class="w-8 h-8 accent-text"></i>
+            </div>
+            <h3 class="text-xl font-medium uppercase mb-2" style="font-family:'Oswald'">Demande envoyée avec succès !</h3>
+            <p class="font-light" style="color:var(--text-muted)">Nous analyserons votre projet et vous recontacterons dans les plus brefs délais via WhatsApp.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid var(--border)">
+    <div class="max-w-7xl mx-auto px-6 pt-16 pb-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+            <div class="col-span-2 md:col-span-1">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm" style="font-family:'Oswald'">M</span>
+                    </div>
+                    <span class="font-semibold tracking-wide text-xs" style="font-family:'Oswald'">MDC</span>
+                </div>
+                <p class="text-sm font-light leading-relaxed" style="color:var(--text-muted)">Marketing Digital Center — Votre partenaire de croissance numérique.</p>
+            </div>
+            <div>
+                <h4 class="font-medium text-sm tracking-wide uppercase mb-4" style="font-family:'Oswald'">Navigation</h4>
+                <ul class="space-y-3">
+                    <li><a href="#about" class="text-sm font-light hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">À propos</a></li>
+                    <li><a href="#services" class="text-sm font-light hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">Services</a></li>
+                    <li><a href="#portfolio" class="text-sm font-light hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">Portfolio</a></li>
+                    <li><a href="#contact" class="text-sm font-light hover:text-[var(--accent)] transition-colors" style="color:var(--text-muted)">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-medium text-sm tracking-wide uppercase mb-4" style="font-family:'Oswald'">Services</h4>
+                <ul class="space-y-3">
+                    <li><span class="text-sm font-light" style="color:var(--text-muted)">Développement Web</span></li>
+                    <li><span class="text-sm font-light" style="color:var(--text-muted)">Applications Mobiles</span></li>
+                    <li><span class="text-sm font-light" style="color:var(--text-muted)">Marketing Digital / Community Management</span></li>
+                    <li><span class="text-sm font-light" style="color:var(--text-muted)">Design UI/UX</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-medium text-sm tracking-wide uppercase mb-4" style="font-family:'Oswald'">Contact</h4>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 accent-text"></i><span class="text-sm font-light" style="color:var(--text-muted)">+ 229 01 40 34 70 44</span></li>
+                    <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 accent-text"></i><span class="text-sm font-light" style="color:var(--text-muted)">abdouayeissabio@gmail.com</span></li>
+                    <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 accent-text"></i><span class="text-sm font-light" style="color:var(--text-muted)">Parakou / Bénin</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4" style="border-top:1px solid var(--border)">
+            <p class="text-xs font-light" style="color:var(--text-muted)">© 2025 Marketing Digital Center. Tous droits réservés.</p>
+            <div class="flex items-center gap-4">
+                <a href="#" class="w-10 h-10 rounded-full border flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" style="border-color:var(--border);color:var(--text-muted)"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full border flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" style="border-color:var(--border);color:var(--text-muted)"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full border flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" style="border-color:var(--border);color:var(--text-muted)"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full border flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" style="border-color:var(--border);color:var(--text-muted)"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+lucide.createIcons();
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('preloader').classList.add('hidden')},2000)});
+const mm=document.getElementById('mobile-menu-btn'),mu=document.getElementById('mobile-menu');
+mm.addEventListener('click',()=>mu.classList.toggle('hidden'));
+mu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>mu.classList.add('hidden')));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+const nb=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nb.style.borderBottom=window.scrollY>50?'1px solid var(--border)':'none'});
+const stb=document.getElementById('scroll-top');
+window.addEventListener('scroll',()=>{stb.classList.toggle('visible',window.scrollY>600)});
+stb.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const ro=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('active');ro.unobserve(en.target)}})},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+let ca=false;
+const co=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting&&!ca){ca=true;document.querySelectorAll('[data-count]').forEach(el=>{const tg=parseInt(el.dataset.count),du=2000,st=tg/(du/16);let cu=0;const ti=setInterval(()=>{cu+=st;if(cu>=tg){cu=tg;clearInterval(ti)}el.textContent=Math.floor(cu)},16)})}})},{threshold:.3});
+document.querySelectorAll('.counter-card').forEach(el=>co.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{const p=el.closest('.reveal')||el.closest('section');if(p)co.observe(p)});
+const so=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.querySelectorAll('.skill-bar').forEach(b=>{b.style.transition='width 1.5s ease-out';b.style.width=b.dataset.width});so.unobserve(en.target)}})},{threshold:.3});
+const ss=document.getElementById('skills');if(ss)so.observe(ss);
+document.querySelectorAll('.faq-header').forEach(h=>{h.addEventListener('click',()=>{const i=h.parentElement,a=i.classList.contains('active');document.querySelectorAll('.faq-item').forEach(x=>x.classList.remove('active'));if(!a)i.classList.add('active')})});
+const sl=document.querySelectorAll('.testimonial-slide'),dt=document.querySelectorAll('#testimonial-dots button');
+let cs=0,si;
+function gs(i){sl.forEach(s=>s.classList.remove('active'));dt.forEach(d=>{d.classList.remove('gradient-bg');d.style.background='var(--border)'});sl[i].classList.add('active');dt[i].classList.add('gradient-bg');dt[i].style.background='';cs=i}
+function ns(){gs((cs+1)%sl.length)}
+function ss2(){si=setInterval(ns,5000)}
+dt.forEach(d=>{d.addEventListener('click',()=>{clearInterval(si);gs(parseInt(d.dataset.index));ss2()})});
+ss2();
+const af=document.getElementById('audit-form'),sm=document.getElementById('success-message');
+af.addEventListener('submit',function(e){e.preventDefault();af.classList.add('hidden');sm.classList.remove('hidden');sm.scrollIntoView({behavior:'smooth',block:'center'});lucide.createIcons()});
+
+
+document.getElementById('audit-form').addEventListener('submit', function(e) {
+    // 1. Récupération des valeurs saisies par le client dans ton formulaire
+    const nom = document.getElementById('name').value;
+    const structure = document.getElementById('company').value;
+    const whatsappClient = document.getElementById('whatsapp').value;
+    const besoins = document.getElementById('comments').value;
+
+    // 2. Ton numéro WhatsApp configuré
+    const monNumeroWhatsApp = "22940347044"; 
+
+    // 3. Construction du message au format WhatsApp avec les sauts de ligne (%0A)
+    const texteMessage = `Bonjour Marketing Digital Center ! 👋%0A%0A` +
+                         `Voici ma demande de Pré-Audit Offert :%0A%0A` +
+                         `• *Nom complet :* ${encodeURIComponent(nom)}%0A` +
+                         `• *Structure / ONG :* ${encodeURIComponent(structure)}%0A` +
+                         `• *WhatsApp :* ${encodeURIComponent(whatsappClient)}%0A` +
+                         `• *Besoins / Blocages :* ${encodeURIComponent(besoins)}`;
+
+    // 4. Utilisation de ton lien wa.me pour la redirection directe
+    const urlWhatsApp = `https://wa.me/${monNumeroWhatsApp}?text=${texteMessage}`;
+
+    // 5. Délai de 250ms pour laisser Netlify Forms capturer les données pour ton mail 
+    // avant d'ouvrir automatiquement la discussion WhatsApp
+    setTimeout(function() {
+        window.open(urlWhatsApp, '_blank');
+    }, 250);
+});
+
+</script>
+</body>
+</html>
